@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+    <meta name="theme-color" content="#047857">
+
+    <title>اتصال برقرار نیست</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            font-family:
+                "Segoe UI",
+                Tahoma,
+                Arial,
+                sans-serif;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+            padding: 20px;
+
+            color: #fff;
+
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(255,255,255,.20),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(255,255,255,.15),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #064e3b,
+                    #059669,
+                    #10b981,
+                    #047857
+                );
+
+            background-size: 200% 200%;
+
+            animation:
+                gradientMove 12s ease infinite;
+        }
+
+
+        @keyframes gradientMove {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+
+        }
+
+
+        /* پس‌زمینه */
+
+        .background {
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            overflow: hidden;
+        }
+
+
+        .circle {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.08);
+
+            animation:
+                float 10s ease-in-out infinite;
+        }
+
+
+        .circle:nth-child(1) {
+
+            width: 180px;
+            height: 180px;
+
+            top: -60px;
+            left: -50px;
+        }
+
+
+        .circle:nth-child(2) {
+
+            width: 280px;
+            height: 280px;
+
+            right: -100px;
+            bottom: -100px;
+
+            animation-delay: -3s;
+        }
+
+
+        .circle:nth-child(3) {
+
+            width: 90px;
+            height: 90px;
+
+            left: 15%;
+            bottom: 15%;
+
+            animation-delay: -6s;
+        }
+
+
+        @keyframes float {
+
+            0%, 100% {
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+
+            50% {
+                transform:
+                    translateY(-25px)
+                    scale(1.08);
+            }
+
+        }
+
+
+        /* کارت */
+
+        .container {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: min(100%, 500px);
+
+            padding: 45px 30px;
+
+            text-align: center;
+
+            background:
+                rgba(255,255,255,.12);
+
+            border:
+                1px solid rgba(255,255,255,.25);
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 25px 70px rgba(0,0,0,.25),
+                inset 0 1px 0 rgba(255,255,255,.2);
+
+            backdrop-filter: blur(20px);
+
+            -webkit-backdrop-filter: blur(20px);
+
+            animation:
+                cardIn .7s ease;
+        }
+
+
+        @keyframes cardIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px)
+                    scale(.96);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+
+        }
+
+
+        /* آیکون */
+
+        .icon-wrapper {
+
+            width: 125px;
+            height: 125px;
+
+            margin:
+                0 auto 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.15);
+
+            border:
+                2px solid rgba(255,255,255,.3);
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,.2);
+
+            animation:
+                pulse 2.5s infinite;
+        }
+
+
+        @keyframes pulse {
+
+            0%, 100% {
+
+                transform: scale(1);
+
+                box-shadow:
+                    0 15px 40px rgba(0,0,0,.2);
+            }
+
+            50% {
+
+                transform: scale(1.05);
+
+                box-shadow:
+                    0 20px 55px rgba(0,0,0,.28);
+            }
+
+        }
+
+
+        /* WiFi */
+
+        .wifi-icon {
+
+            position: relative;
+
+            width: 70px;
+            height: 60px;
+        }
+
+
+        .wifi-icon::before,
+        .wifi-icon::after {
+
+            content: "";
+
+            position: absolute;
+
+            border:
+                8px solid #fff;
+
+            border-left-color: transparent;
+
+            border-right-color: transparent;
+
+            border-bottom-color: transparent;
+
+            border-radius: 50%;
+
+            transform:
+                rotate(180deg);
+        }
+
+
+        .wifi-icon::before {
+
+            width: 65px;
+            height: 65px;
+
+            top: -10px;
+            left: 2px;
+        }
+
+
+        .wifi-icon::after {
+
+            width: 38px;
+            height: 38px;
+
+            top: 4px;
+            left: 15px;
+        }
+
+
+        .wifi-dot {
+
+            position: absolute;
+
+            width: 10px;
+            height: 10px;
+
+            background: #fff;
+
+            border-radius: 50%;
+
+            bottom: 5px;
+            left: 30px;
+        }
+
+
+        .slash {
+
+            position: absolute;
+
+            width: 75px;
+            height: 7px;
+
+            background:
+                #fef2f2;
+
+            border-radius: 10px;
+
+            transform:
+                rotate(-45deg);
+
+            left: -2px;
+            top: 30px;
+
+            box-shadow:
+                0 0 12px
+                rgba(255,255,255,.5);
+        }
+
+
+        /* متن */
+
+        h1 {
+
+            font-size:
+                clamp(25px, 6vw, 36px);
+
+            font-weight: 800;
+
+            margin-bottom: 15px;
+        }
+
+
+        .description {
+
+            font-size: 16px;
+
+            line-height: 2;
+
+            color:
+                rgba(255,255,255,.9);
+
+            margin-bottom: 25px;
+        }
+
+
+        /* وضعیت */
+
+        .status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding:
+                8px 15px;
+
+            margin-bottom: 25px;
+
+            border-radius: 50px;
+
+            background:
+                rgba(0,0,0,.15);
+
+            font-size: 13px;
+        }
+
+
+        .status-dot {
+
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background:
+                #f87171;
+
+            box-shadow:
+                0 0 10px
+                #f87171;
+        }
+
+
+        .status.online
+        .status-dot {
+
+            background:
+                #4ade80;
+
+            box-shadow:
+                0 0 10px
+                #4ade80;
+        }
+
+
+        /* دکمه‌ها */
+
+        .buttons {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+        }
+
+
+        button {
+
+            width: 100%;
+
+            border: none;
+
+            outline: none;
+
+            min-height: 54px;
+
+            border-radius: 16px;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                transform .2s,
+                box-shadow .2s,
+                background .2s;
+
+            font-family: inherit;
+        }
+
+
+        .retry {
+
+            color:
+                #047857;
+
+            background:
+                #fff;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,0,0,.18);
+        }
+
+
+        .retry:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(0,0,0,.25);
+        }
+
+
+        .retry:active {
+
+            transform:
+                scale(.97);
+        }
+
+
+        .secondary {
+
+            color: #fff;
+
+            background:
+                rgba(255,255,255,.10);
+
+            border:
+                1px solid
+                rgba(255,255,255,.20);
+        }
+
+
+        .secondary:hover {
+
+            background:
+                rgba(255,255,255,.18);
+        }
+
+
+        /* لودر */
+
+        .loader {
+
+            display: none;
+
+            width: 20px;
+            height: 20px;
+
+            border:
+                3px solid
+                rgba(4,120,87,.25);
+
+            border-top-color:
+                #047857;
+
+            border-radius: 50%;
+
+            animation:
+                spin .8s linear infinite;
+
+            margin: auto;
+        }
+
+
+        .loading {
+
+            pointer-events: none;
+
+            opacity: .7;
+        }
+
+
+        .loading .button-text {
+
+            display: none;
+        }
+
+
+        .loading .loader {
+
+            display: block;
+        }
+
+
+        @keyframes spin {
+
+            to {
+                transform:
+                    rotate(360deg);
+            }
+
+        }
+
+
+        .countdown {
+
+            min-height: 25px;
+
+            font-size: 13px;
+
+            color:
+                rgba(255,255,255,.75);
+
+            margin-top: 20px;
+        }
+
+
+        /* موبایل */
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 14px;
+            }
+
+            .container {
+
+                padding:
+                    35px 20px;
+
+                border-radius: 25px;
+            }
+
+            .icon-wrapper {
+
+                width: 105px;
+                height: 105px;
+            }
+
+            .description {
+
+                font-size: 14px;
+            }
+
+            button {
+
+                min-height: 50px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="background">
+
+    <div class="circle"></div>
+
+    <div class="circle"></div>
+
+    <div class="circle"></div>
+
+</div>
+
+
+<main class="container">
+
+
+    <div class="icon-wrapper">
+
+        <div class="wifi-icon">
+
+            <div class="wifi-dot"></div>
+
+            <div class="slash"></div>
+
+        </div>
+
+    </div>
+
+
+    <h1>
+        اتصال برقرار نیست
+    </h1>
+
+
+    <p class="description">
+
+        به نظر می‌رسد اتصال اینترنت شما قطع شده است.
+        اتصال خود را بررسی کنید و دوباره تلاش کنید.
+
+    </p>
+
+
+    <div class="status" id="status">
+
+        <span class="status-dot"></span>
+
+        <span id="statusText">
+            در حال بررسی اتصال...
+        </span>
+
+    </div>
+
+
+    <div class="buttons">
+
+
+        <button
+            class="retry"
+            id="retryButton"
+            onclick="retryConnection()"
+        >
+
+            <span class="button-text">
+                ↻ تلاش مجدد
+            </span>
+
+            <span class="loader"></span>
+
+        </button>
+
+
+        <button
+            class="secondary"
+            onclick="goToOriginalUrl()"
+        >
+
+            ← بازگشت به سایت
+
+        </button>
+
+
+    </div>
+
+
+    <div
+        class="countdown"
+        id="countdown"
+    ></div>
+
+
+</main>
+
+
+<script>
+
+    /*
+     * =====================================================
+     * دریافت URL اصلی
+     * =====================================================
+     *
+     * مثال:
+     *
+     * offline.html?url=https%3A%2F%2Fexample.com
+     *
+     */
+
+
+    function getOriginalUrl() {
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        let url =
+            params.get("url");
+
+
+        /*
+         * اگر URL داخل Query نبود،
+         * از LocalStorage استفاده می‌کنیم.
+         */
+
+        if (!url) {
+
+            url =
+                localStorage.getItem(
+                    "easyWebOriginalUrl"
+                );
+
+        }
+
+
+        /*
+         * اگر URL پیدا شد ذخیره‌اش کن
+         */
+
+        if (url) {
+
+            try {
+
+                const parsed =
+                    new URL(url);
+
+                /*
+                 * فقط HTTP / HTTPS
+                 */
+
+                if (
+                    parsed.protocol === "http:" ||
+                    parsed.protocol === "https:"
+                ) {
+
+                    localStorage.setItem(
+                        "easyWebOriginalUrl",
+                        parsed.href
+                    );
+
+                    return parsed.href;
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Invalid URL:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        /*
+         * اگر هیچ URLای پیدا نشد
+         */
+
+        return null;
+    }
+
+
+
+    const originalUrl =
+        getOriginalUrl();
+
+
+
+    const statusBox =
+        document.getElementById(
+            "status"
+        );
+
+
+    const statusText =
+        document.getElementById(
+            "statusText"
+        );
+
+
+    const retryButton =
+        document.getElementById(
+            "retryButton"
+        );
+
+
+    const countdown =
+        document.getElementById(
+            "countdown"
+        );
+
+
+
+    /*
+     * بررسی اتصال
+     */
+
+    function updateStatus() {
+
+        if (navigator.onLine) {
+
+            statusBox.classList.add(
+                "online"
+            );
+
+            statusText.textContent =
+                "اتصال اینترنت برقرار است";
+
+        } else {
+
+            statusBox.classList.remove(
+                "online"
+            );
+
+            statusText.textContent =
+                "اتصال اینترنت قطع است";
+        }
+
+    }
+
+
+
+    /*
+     * رفتن به URL اصلی
+     */
+
+    function goToOriginalUrl() {
+
+        const url =
+            getOriginalUrl();
+
+
+        if (url) {
+
+            /*
+             * replace باعث می‌شود
+             * صفحه Offline در History باقی نماند.
+             */
+
+            window.location.replace(
+                url
+            );
+
+        } else {
+
+            /*
+             * اگر URL وجود نداشت،
+             * فقط صفحه را Reload می‌کنیم.
+             */
+
+            window.location.reload();
+
+        }
+
+    }
+
+
+
+    /*
+     * تلاش مجدد واقعی
+     */
+
+    async function retryConnection() {
+
+        retryButton.classList.add(
+            "loading"
+        );
+
+
+        countdown.textContent =
+            "در حال بررسی اتصال...";
+
+
+        const url =
+            getOriginalUrl();
+
+
+        /*
+         * اگر URL اصلی نداریم
+         */
+
+        if (!url) {
+
+            retryButton.classList.remove(
+                "loading"
+            );
+
+            statusText.textContent =
+                "آدرس سایت مشخص نیست";
+
+            countdown.textContent =
+                "لطفاً برنامه را دوباره اجرا کنید.";
+
+            return;
+        }
+
+
+        /*
+         * اول وضعیت شبکه
+         */
+
+        if (!navigator.onLine) {
+
+            retryButton.classList.remove(
+                "loading"
+            );
+
+            updateStatus();
+
+            countdown.textContent =
+                "اتصال اینترنت خود را بررسی کنید.";
+
+            return;
+        }
+
+
+        /*
+         * درخواست واقعی به سایت
+         *
+         * فقط navigator.onLine کافی نیست.
+         */
+
+        try {
+
+            const controller =
+                new AbortController();
+
+
+            const timeout =
+                setTimeout(
+                    () => controller.abort(),
+                    5000
+                );
+
+
+            await fetch(
+                url,
+                {
+                    method: "HEAD",
+
+                    cache:
+                        "no-store",
+
+                    mode:
+                        "no-cors",
+
+                    signal:
+                        controller.signal
+                }
+            );
+
+
+            clearTimeout(timeout);
+
+
+            statusBox.classList.add(
+                "online"
+            );
+
+
+            statusText.textContent =
+                "اتصال برقرار شد ✓";
+
+
+            countdown.textContent =
+                "در حال باز کردن سایت...";
+
+
+            setTimeout(() => {
+
+                window.location.replace(
+                    url
+                );
+
+            }, 500);
+
+
+        } catch (error) {
+
+            retryButton.classList.remove(
+                "loading"
+            );
+
+
+            statusBox.classList.remove(
+                "online"
+            );
+
+
+            statusText.textContent =
+                "سایت هنوز در دسترس نیست";
+
+
+            countdown.textContent =
+                "لطفاً چند لحظه بعد دوباره تلاش کنید.";
+
+        }
+
+    }
+
+
+
+    /*
+     * وقتی اینترنت وصل شد
+     */
+
+    window.addEventListener(
+        "online",
+        () => {
+
+            updateStatus();
+
+
+            countdown.textContent =
+                "اتصال برقرار شد؛ در حال باز کردن سایت...";
+
+
+            setTimeout(() => {
+
+                goToOriginalUrl();
+
+            }, 800);
+
+        }
+    );
+
+
+
+    /*
+     * وقتی اینترنت قطع شد
+     */
+
+    window.addEventListener(
+        "offline",
+        () => {
+
+            updateStatus();
+
+
+            countdown.textContent =
+                "اتصال اینترنت قطع شد.";
+
+        }
+    );
+
+
+
+    /*
+     * بررسی اولیه
+     */
+
+    updateStatus();
+
+
+
+    /*
+     * تلاش خودکار
+     *
+     * هر 15 ثانیه
+     */
+
+    let seconds = 15;
+
+
+    setInterval(() => {
+
+        if (!navigator.onLine) {
+
+            seconds--;
+
+
+            if (seconds <= 0) {
+
+                seconds = 15;
+
+                retryConnection();
+
+            } else {
+
+                countdown.textContent =
+                    `تلاش خودکار بعد از ${seconds} ثانیه...`;
+
+            }
+
+        }
+
+    }, 1000);
+
+
+</script>
+
+
+</body>
+
+</html>

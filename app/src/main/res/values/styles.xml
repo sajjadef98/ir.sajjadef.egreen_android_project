@@ -1,0 +1,22 @@
+<resources>
+  <style name="AppThemeLightNoActionBar" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">@color/primary</item>
+    <item name="android:colorPrimaryDark">@color/primary_dark</item>
+    <item name="android:colorAccent">@color/accent</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:windowActionModeOverlay">true</item>
+  </style>
+  <style name="AppThemeDarkNoActionBar" parent="android:Theme.Material.NoActionBar">
+    <item name="android:colorPrimary">@color/primary</item>
+    <item name="android:colorPrimaryDark">@color/primary_dark</item>
+    <item name="android:colorAccent">@color/accent</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowActionModeOverlay">true</item>
+  </style>
+  <style name="AppThemeLight" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">@color/primary</item><item name="android:colorAccent">@color/accent</item>
+  </style>
+  <style name="AppThemeDark" parent="android:Theme.Material.NoActionBar">
+    <item name="android:colorPrimary">@color/primary</item><item name="android:colorAccent">@color/accent</item>
+  </style>
+</resources>

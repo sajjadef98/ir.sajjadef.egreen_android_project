@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'ir.sajjadef.egreen'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'ir.sajjadef.egreen'
+        minSdk 21
+        targetSdk 36
+        versionCode 1
+        versionName '1.9'
+    }
+}
